@@ -994,10 +994,10 @@
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 720px) {
   .hero__grid {
     grid-template-columns: 1fr;
-    gap: clamp(2rem, 5vw, 3rem);
+    gap: clamp(1.75rem, 5vw, 3rem);
   }
 
   .hero__copy {
@@ -1033,7 +1033,25 @@
   .hero__sticker {
     left: 0.5rem;
   }
+}
 
+/* Short desktop windows: trim the supporting copy so the fold still lands
+   on the marquee without dropping the hero image. */
+@media (min-width: 721px) and (max-height: 700px) {
+  .hero__meta {
+    display: none;
+  }
+
+  .hero__sub {
+    margin-top: 1rem;
+  }
+
+  .hero__actions {
+    margin-top: 1.25rem;
+  }
+}
+
+@media (max-width: 960px) {
   .page-hero__inner {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -1131,9 +1149,9 @@
   }
 }
 
-/* Short screens: keep the marquee on the landing view by dropping the
+/* Short phones: keep the marquee on the landing view by dropping the
    hero image rather than letting the hero push the fold down. */
-@media (max-width: 960px) and (max-height: 720px) {
+@media (max-width: 720px) and (max-height: 720px) {
   .hero__art {
     display: none;
   }
