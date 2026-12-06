@@ -1,118 +1,122 @@
 # Appu Aari Studio
 
-Premium handmade Aari embroidery and bespoke embroidery studio based in Pune, Maharashtra, India.
+Handmade Aari embroidery, made to order in Pune, Maharashtra, India.
 
-## Overview
-
-Appu Aari Studio is a premium, minimal website for a handmade Aari embroidery business serving women in Pune who appreciate elegant ethnic wear, detailed craftsmanship, bespoke designs, and personalised service.
-
-The site communicates that every order is handmade by Appu with genuine interest, patience, care, and attention to detail. Customer satisfaction and craftsmanship matter more than accepting a high volume of orders.
+A small, one-person studio site for Arpita ("Appu"): hand-embroidered blouses, sarees, lehengas, dupattas and bespoke pieces. The design is a modern heritage editorial look — warm paper tones, an expressive serif, pill buttons, marquees, sticker badges and a grain overlay — built with plain React + CSS and no UI framework.
 
 ## Pages
 
 | Route | Page | Description |
 |-------|------|-------------|
-| `/` | Home | Landing page with hero, philosophy, gallery, and CTA |
-| `/our-story` | Our Story | Brand story about Appu and the craft |
-| `/our-work` | Our Work | Editorial image gallery of embroidery work |
-| `/the-process` | The Process | Six-step order journey |
+| `/` | Home | Hero, studio statement, collections preview, process teaser, gallery, CTA |
+| `/shop` | Shop | Placeholder collections that pre-fill the enquiry form |
+| `/our-story` | Our Story | The studio and the craft |
+| `/our-work` | Our Work | Filterable editorial gallery with lightbox |
+| `/the-process` | The Process | Step-by-step order journey |
 | `/contact` | Contact | Enquiry form with availability notice |
 | `*` | Not Found | Custom 404 page |
+
+`/shop` cards link to `/contact?category=Blouse` (and similar), which pre-selects the garment type on the enquiry form.
 
 ## Tech Stack
 
 - React 19 + Vite
-- React Router (client-side navigation, no full page reloads)
+- React Router (`HashRouter`, so deep links survive static hosting)
 - Lucide React (minimal icons)
-- Plain CSS (no CSS frameworks or animation libraries)
+- Plain CSS with custom properties — no CSS framework, no animation library
 
 ## Project Structure
 
 ```
 appu-aari-studio/
+├── scripts/
+│   └── generate-art.mjs      # Regenerates the SVG placeholder artwork
 ├── public/
-│   ├── images/           # Image assets (SVG placeholders, replace with photos)
+│   ├── images/               # Placeholder SVG artwork (replace with photos)
 │   └── favicon.svg
 ├── src/
-│   ├── components/       # Reusable UI components
+│   ├── components/           # Reusable UI
+│   │   ├── AvailabilityNotice.jsx
 │   │   ├── Button.jsx
 │   │   ├── CTASection.jsx
 │   │   ├── ComplimentaryPickupBanner.jsx
-│   │   ├── AvailabilityNotice.jsx
 │   │   ├── EnquiryForm.jsx
 │   │   ├── Footer.jsx
 │   │   ├── Header.jsx
 │   │   ├── ImageGallery.jsx
 │   │   ├── ImageLightbox.jsx
+│   │   ├── Logo.jsx
+│   │   ├── Marquee.jsx
 │   │   ├── MobileNav.jsx
+│   │   ├── ScrollManager.jsx
 │   │   └── SectionHeading.jsx
 │   ├── data/
-│   │   └── images.js     # Central image configuration
-│   ├── pages/            # Route page components
-│   │   ├── Contact.jsx
-│   │   ├── Home.jsx
-│   │   ├── NotFound.jsx
-│   │   ├── OurStory.jsx
-│   │   ├── OurWork.jsx
-│   │   └── TheProcess.jsx
-│   ├── styles/           # CSS styles
-│   │   ├── main.css      # Design tokens & global styles
-│   │   ├── components.css # Component-level styles
-│   │   └── pages.css     # Page-level styles
-│   ├── App.jsx           # Router & app shell
-│   └── main.jsx          # Entry point
+│   │   ├── collections.js    # Shop categories + work filters
+│   │   └── images.js         # Central image config + asset() base-path helper
+│   ├── pages/                # Route components
+│   ├── styles/
+│   │   ├── main.css          # Tokens, typography, global layout, marquee, reveals
+│   │   ├── components.css    # Header, cards, gallery, forms, footer
+│   │   └── pages.css         # Page-specific layouts
+│   ├── App.jsx               # Router & app shell
+│   └── main.jsx              # Entry point
 ├── index.html
 ├── vite.config.js
-├── package.json
-└── README.md
+└── package.json
 ```
 
-## Image Replacement
+## Design System
 
-All images are configured centrally in `src/data/images.js`. To replace a placeholder with a real photograph:
+- **Palette** — paper `#f3ede2`, ink `#1b1713`, tomato `#e4502a`, butter `#f0d27c`, lilac `#d7c4ee`, sage `#aebfa3`
+- **Type** — Fraunces (display serif), DM Sans (body), DM Mono (labels)
+- **Devices** — pill buttons, rounded 24–36px cards, marquees, sticker badges, grain overlay, scroll reveals, editorial bento gallery, oversized footer wordmark
+- **Accessibility** — semantic landmarks, visible focus states, labelled form fields, keyboard-closable lightbox and mobile menu, `prefers-reduced-motion` respected
+- **No fake claims** — no invented prices, reviews, ratings, social links or attributed personal quotes
 
-1. Add your image file to `public/images/` (e.g. `public/images/hero-embroidery.jpg`)
-2. Update the `src` in `src/data/images.js` to point to `/images/your-file.jpg`
-3. Update the `alt` text as needed
+## Images
 
-Only `src/data/images.js` needs to be edited — all components import from this single file.
+All images are configured in `src/data/images.js`. To use a real photograph:
+
+1. Add the file to `public/images/` (e.g. `public/images/hero-embroidery.jpg`).
+2. Point the `src` in `src/data/images.js` at `/images/hero-embroidery.jpg`.
+3. Update the `alt` text.
+
+Every path goes through the `asset()` helper, which prefixes Vite's `base` so images keep working when the site is served from a sub-folder (GitHub Pages).
+
+The current artwork is generated placeholder SVG. Regenerate it with:
+
+```bash
+npm run art
+```
+
+## Shop Categories
+
+Edit `src/data/collections.js` to replace the placeholder categories. Keep each `enquire` value in sync with the options in the "Type of Work or Garment" field in `src/components/EnquiryForm.jsx` — that value pre-fills the form.
 
 ## Enquiry Form
 
-The contact form at `/contact` includes client-side validation and a demo submission flow. Currently, on submission:
-- The form validates required fields (name, phone, garment type, design description)
-- Shows a success message instead of sending data (no backend connected)
-- The submission logic is isolated in `src/components/EnquiryForm.jsx` inside the `handleSubmit` function
-
-To connect a real backend, replace the `setTimeout` demo block in `handleSubmit` with an API call (e.g., `fetch` to your endpoint or a WhatsApp redirect).
+The contact form validates name, phone, garment type and design description, then shows a success message. There is **no backend connected**; the submission logic lives in `handleSubmit` in `src/components/EnquiryForm.jsx`. Replace the demo block there with a real API call, email service or WhatsApp redirect.
 
 ## Getting Started
 
 ```bash
-# Install dependencies
 npm install
-
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
+npm run dev      # local dev server
+npm run build    # production build to dist/
+npm run preview  # preview the production build
+npm run art      # regenerate placeholder SVG artwork
 ```
 
-## Design Principles
+## Deployment
 
-- **Minimal and premium**: Sharp 0px border-radius, fine borders, restrained colours
-- **Editorial serif headings**: Cormorant Garamond for major headings, Inter for body
-- **Warm ivory palette**: #FAF7F0 background with champagne gold accents
-- **Mobile-first**: Responsive layouts that work on phones, tablets, and desktops
-- **Accessibility**: Semantic HTML, visible focus states, accessible labels, keyboard-navigable lightbox
-- **No fake claims**: No invented reviews, ratings, years of experience, or contact details
+The site deploys to GitHub Pages via `.github/workflows/deploy.yml` on every push to `master`.
+
+- `vite.config.js` sets `base: '/appu-aari-studio/'`, so the site lives at `https://<user>.github.io/appu-aari-studio/`.
+- `HashRouter` is used deliberately: GitHub Pages has no server-side rewrites, so hash routes keep deep links and refreshes working.
+- If you rename the repository or use a custom domain, update `base` in `vite.config.js` (and the favicon/asset paths resolve automatically).
 
 ## Availability & Pickup
 
-- New orders are accepted according to Appu's availability (no fake urgency)
-- Complimentary pickup & drop-off is offered within Pune only
-- No delivery promised outside Pune
+- New orders are accepted according to Appu's availability — no fake urgency.
+- Complimentary pickup and drop-off is offered within Pune only.
+- No delivery is promised outside Pune.

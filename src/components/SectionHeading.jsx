@@ -1,27 +1,35 @@
 /**
- * Section heading component.
- * Consistent typography for page section titles with optional kicker.
+ * Section heading with mono kicker, display title and supporting copy.
  */
 
 export default function SectionHeading({
   kicker,
   heading,
   subheading,
+  index,
+  align = 'left',
+  tone = 'default',
   className = '',
-  align = 'center',
 }) {
+  const classes = [
+    'section-head',
+    align === 'center' ? 'section-head--center' : '',
+    tone === 'dark' ? 'section-head--dark' : '',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ')
+
   return (
-    <section
-      className={`section-heading ${className}`}
-      style={{ textAlign: align }}
-    >
-      {kicker && (
-        <p className="section-heading-kicker">{kicker}</p>
+    <div className={classes}>
+      {(kicker || index) && (
+        <div className="section-head__top">
+          {kicker && <span className="eyebrow">{kicker}</span>}
+          {index && <span className="section-head__index">{index}</span>}
+        </div>
       )}
-      {heading && <h2 className="section-heading-title">{heading}</h2>}
-      {subheading && (
-        <p className="section-heading-sub">{subheading}</p>
-      )}
-    </section>
+      {heading && <h2 className="section-head__title">{heading}</h2>}
+      {subheading && <p className="section-head__sub">{subheading}</p>}
+    </div>
   )
 }

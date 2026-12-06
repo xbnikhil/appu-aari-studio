@@ -1,201 +1,359 @@
 /**
- * Home page — Appu Aari Studio.
- * Premium landing page communicating handmade craftsmanship.
+ * Home — Appu Aari Studio.
+ * Editorial landing page: hero, category shop, craft story, work, process.
  */
 
 import { Link } from 'react-router-dom'
+import { ArrowUpRight, ArrowRight, Asterisk, Flower2 } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import CTASection from '../components/CTASection'
 import ComplimentaryPickupBanner from '../components/ComplimentaryPickupBanner'
-import AvailabilityNotice from '../components/AvailabilityNotice'
 import ImageGallery from '../components/ImageGallery'
-import { images } from '../data/images'
+import Marquee from '../components/Marquee'
+import { images, asset } from '../data/images'
+import { collections } from '../data/collections'
+
+const marqueeItems = [
+  'Hand-embroidered',
+  'Made in Pune',
+  'One-of-one pieces',
+  'Made to order',
+  'Slow fashion',
+  'Pickup & drop in Pune',
+]
+
+const values = [
+  {
+    num: '01',
+    title: 'Hand-worked',
+    text: 'Every stitch is placed by Appu with a hooked needle — never a machine.',
+  },
+  {
+    num: '02',
+    title: 'Made to order',
+    text: 'Designed around you and your wardrobe, not a production line.',
+  },
+  {
+    num: '03',
+    title: 'Pune local',
+    text: 'Complimentary pickup and drop-off across the city, arranged personally.',
+  },
+]
+
+const processSteps = [
+  {
+    num: '01',
+    title: 'Tell us the idea',
+    text: 'Share a reference, a sketch or a feeling. We start from what you have in mind.',
+  },
+  {
+    num: '02',
+    title: 'We shape the details',
+    text: 'Fabric, colours, motifs and timeline are agreed together before any work begins.',
+  },
+  {
+    num: '03',
+    title: 'Appu makes it by hand',
+    text: 'Your piece is stitched slowly, finished carefully, and delivered across Pune.',
+  },
+]
 
 export default function Home() {
   return (
     <>
-      {/* Hero Section */}
-      <section className="hero-section" aria-label="Hero">
-        <div className="hero-inner container">
-          <div className="hero-content">
-            <p className="hero-kicker">Appu Aari Studio · Pune, Maharashtra</p>
-            <h1 className="hero-title">
-              Handmade with Heart. Crafted in Every Detail.
-            </h1>
-            <p className="hero-sub">
-              Thoughtfully handcrafted Aari embroidery, created one piece at a
-              time in Pune.
-            </p>
-            <div className="hero-actions">
-              <Link to="/contact" className="btn btn--primary btn--large">
-                Enquire About Your Design
-              </Link>
-              <Link to="/our-work" className="btn btn--secondary">
-                Explore Our Work
-              </Link>
+      {/* Hero */}
+      <section className="hero" aria-label="Introduction">
+        <div className="container">
+          <div className="hero__grid">
+            <div className="hero__copy">
+              <p className="eyebrow">Hand-embroidered in Pune, India</p>
+              <h1 className="hero__title">
+                Made by hand.
+                <br />
+                <em>Made to be kept.</em>
+              </h1>
+              <p className="hero__sub">
+                Aari embroidery, worked stitch by stitch by Appu — one-of-one
+                blouses, sarees and pieces made around your story.
+              </p>
+              <div className="hero__actions">
+                <Link to="/shop" className="btn btn--primary btn--large">
+                  Explore the shop
+                  <ArrowUpRight
+                    className="btn__arrow"
+                    size={18}
+                    strokeWidth={2}
+                  />
+                </Link>
+                <Link to="/our-story" className="btn btn--secondary btn--large">
+                  Meet the maker
+                </Link>
+              </div>
+
+              <div className="hero__meta">
+                <div className="hero__meta-item">
+                  <span className="hero__meta-label">Made in</span>
+                  <span className="hero__meta-value">Pune, India</span>
+                </div>
+                <div className="hero__meta-item">
+                  <span className="hero__meta-label">How</span>
+                  <span className="hero__meta-value">Made to order</span>
+                </div>
+                <div className="hero__meta-item">
+                  <span className="hero__meta-label">Every piece</span>
+                  <span className="hero__meta-value">One of one</span>
+                </div>
+              </div>
             </div>
-          </div>
-          <div className="hero-image">
-            <img
-              src={images.hero.src}
-              alt={images.hero.alt}
-              className="hero-image-img"
-              loading="eager"
-            />
+
+            <div className="hero__art">
+              <Asterisk
+                className="hero__asterisk"
+                size={84}
+                strokeWidth={1}
+                aria-hidden="true"
+              />
+              <span className="sticker sticker--rotate hero__sticker">
+                <Flower2 size={13} strokeWidth={2} aria-hidden="true" />
+                One of one
+              </span>
+              <div className="hero__art-main">
+                <img src={images.hero.src} alt={images.hero.alt} loading="eager" />
+              </div>
+              <div className="hero__art-sub">
+                <img
+                  src={images.handmadeDetail.src}
+                  alt={images.handmadeDetail.alt}
+                  loading="lazy"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Complimentary Pickup & Drop */}
+      <Marquee items={marqueeItems} variant="marquee--tomato" />
+
+      {/* Statement */}
+      <section className="statement">
+        <div className="container">
+          <div className="statement__grid" data-reveal>
+            <p className="statement__label">The studio</p>
+            <p className="statement__text">
+              Aari is a slow craft — a hooked needle, a steady hand, and hours of
+              quiet attention. Every piece is drawn, stitched and finished by
+              Appu, carrying the small irregularities that make handmade things{' '}
+              <em>worth keeping.</em>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="container">
+        <div className="values">
+          {values.map((value) => (
+            <div className="value" key={value.num} data-reveal>
+              <span className="value__num">{value.num}</span>
+              <h3 className="value__title">{value.title}</h3>
+              <p className="value__text">{value.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Shop by category */}
+      <section className="section" id="shop">
+        <div className="container">
+          <div className="section-head__top" data-reveal>
+            <span className="eyebrow">The shop</span>
+          </div>
+          <div
+            className="section-head"
+            data-reveal
+            style={{ '--reveal-delay': '60ms' }}
+          >
+            <h2 className="section-head__title">
+              Shop by <em>category</em>
+            </h2>
+            <p className="section-head__sub">
+              Start with a category, then we&rsquo;ll shape the details together.
+              Every piece is made to order — so it fits you, not a size chart.
+            </p>
+          </div>
+
+          <div className="collection-grid">
+            {collections.map((collection, index) => (
+              <Link
+                key={collection.id}
+                to={`/contact?category=${encodeURIComponent(collection.enquire)}`}
+                className="collection-card"
+                data-reveal
+                style={{ '--reveal-delay': `${index * 70}ms` }}
+              >
+                <div className="collection-card__media">
+                  <img
+                    src={asset(collection.image)}
+                    alt={collection.alt}
+                    className="collection-card__img"
+                    loading="lazy"
+                  />
+                  <span className="chip collection-card__tag">
+                    {collection.tag}
+                  </span>
+                </div>
+                <div className="collection-card__body">
+                  <div className="collection-card__row">
+                    <h3 className="collection-card__name">{collection.name}</h3>
+                    <span className="collection-card__arrow" aria-hidden="true">
+                      <ArrowUpRight size={18} strokeWidth={2} />
+                    </span>
+                  </div>
+                  <p className="collection-card__desc">{collection.description}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div
+            className="split__actions"
+            data-reveal
+            style={{ '--reveal-delay': '120ms' }}
+          >
+            <Link to="/shop" className="btn btn--secondary">
+              View all collections
+              <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Why handmade */}
+      <section className="section section--paper-deep">
+        <div className="container">
+          <div className="split">
+            <div className="split__media" data-reveal>
+              <img
+                src={images.studioDetail.src}
+                alt={images.studioDetail.alt}
+                loading="lazy"
+              />
+              <span className="sticker sticker--paper split__badge">
+                Aari, by hand
+              </span>
+            </div>
+            <div className="split__body" data-reveal>
+              <p className="eyebrow">Why handmade</p>
+              <h2 className="split__title">
+                Not faster. <em>Better.</em>
+              </h2>
+              <p className="split__text">
+                Aari work can&rsquo;t be rushed. Appu takes on a limited number of
+                pieces at a time, so each one gets the patience and attention it
+                deserves — from the first stitch to the final finish.
+              </p>
+              <ul className="split__list">
+                <li>
+                  <Asterisk size={16} strokeWidth={2} aria-hidden="true" />
+                  Made by one pair of hands, start to finish.
+                </li>
+                <li>
+                  <Asterisk size={16} strokeWidth={2} aria-hidden="true" />
+                  Small batches, so nothing is rushed.
+                </li>
+                <li>
+                  <Asterisk size={16} strokeWidth={2} aria-hidden="true" />
+                  Every detail agreed before the first stitch.
+                </li>
+              </ul>
+              <div className="split__actions">
+                <Link to="/our-story" className="btn btn--primary">
+                  Read our story
+                  <ArrowUpRight
+                    className="btn__arrow"
+                    size={17}
+                    strokeWidth={2}
+                  />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Selected work */}
+      <section className="section" id="work">
+        <div className="container">
+          <div className="process-teaser__head">
+            <SectionHeading
+              kicker="Selected work"
+              heading={
+                <>
+                  A closer <em>look</em>
+                </>
+              }
+              subheading="Floral motifs, blouse necklines, borders and fine thread details — a glimpse of what leaves the studio."
+            />
+            <Link to="/our-work" className="btn btn--secondary">
+              View all work
+              <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
+            </Link>
+          </div>
+          <div data-reveal>
+            <ImageGallery images={images.gallery.slice(0, 4)} />
+          </div>
+        </div>
+      </section>
+
+      {/* Process teaser */}
+      <section className="process-teaser">
+        <div className="container">
+          <div className="process-teaser__head">
+            <SectionHeading
+              kicker="How it works"
+              heading={
+                <>
+                  From idea to <em>heirloom</em>
+                </>
+              }
+              subheading="A simple, personal process with no rush and no compromise on quality."
+              tone="dark"
+            />
+            <Link to="/the-process" className="btn btn--ghost">
+              See the full process
+              <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="process-teaser__grid">
+            {processSteps.map((step, index) => (
+              <div
+                className="process-teaser__item"
+                key={step.num}
+                data-reveal
+                style={{ '--reveal-delay': `${index * 80}ms` }}
+              >
+                <span className="process-teaser__num">{step.num}</span>
+                <h3 className="process-teaser__title">{step.title}</h3>
+                <p className="process-teaser__text">{step.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <ComplimentaryPickupBanner />
 
-      {/* The Art of Handmade */}
-      <section className="section section--text" id="handmade">
-        <div className="container">
-          <SectionHeading
-            kicker="Our Philosophy"
-            heading="The Art of Handmade"
-            subheading={
-              <span>
-                Every piece is carefully handcrafted by Appu, with attention to
-                intricate detailing and the individuality of each design. No two
-                creations are exactly alike — and that is the beauty of hand
-                embroidery.
-              </span>
-            }
-            align="left"
-          />
-          <div className="text-content">
-            <img
-              src={images.handmadeDetail.src}
-              alt={images.handmadeDetail.alt}
-              className="detail-image"
-              loading="lazy"
-            />
-            <div className="text-body">
-              <p>
-                Aari embroidery is a slow, patient craft. Each stitch is placed
-                by hand using a special hooked needle, creating fine, raised
-                motifs that cannot be replicated by machine. Appu brings genuine
-                interest and patience to every piece, ensuring that the
-                craftsmanship shines through in the finished work.
-              </p>
-              <p>
-                Because each design is created by hand, Appu accepts only as
-                many orders as she can thoughtfully complete — so every customer
-                receives the time and attention their piece deserves.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Selected Creations */}
-      <section className="section" id="creations">
-        <div className="container">
-          <SectionHeading
-            kicker="Selected Creations"
-            heading="Our Work"
-            subheading={
-              <span>
-                A glimpse of handcrafted Aari embroidery — floral motifs, blouse
-                work, borders, and fine thread details.
-              </span>
-            }
-          />
-          <ImageGallery images={images.gallery} columns={3} />
-        </div>
-      </section>
-
-      {/* Made with Intention */}
-      <section className="section section--text section--alt" id="intention">
-        <div className="container">
-          <SectionHeading
-            kicker="Our Approach"
-            heading="Made with Intention"
-            subheading={
-              <span>
-                Appu prioritises careful execution and customer satisfaction
-                rather than accepting more orders than she can thoughtfully
-                complete.
-              </span>
-            }
-            align="left"
-          />
-          <div className="text-content">
-            <div className="text-body">
-              <p>
-                Quality cannot be rushed. Appu works on a limited number of
-                pieces at a time so that each design receives the patience and
-                care it deserves — from the first stitch to the final finish.
-              </p>
-              <p>
-                This means your order is never part of a production line. It is
-                a personal creation, made with attention to the details that
-                matter to you.
-              </p>
-            </div>
-            <img
-              src={images.threadwork.src}
-              alt={images.threadwork.alt}
-              className="detail-image detail-image--right"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* A Personal Experience */}
-      <section className="section" id="personal">
-        <div className="container">
-          <SectionHeading
-            kicker="Personal Service"
-            heading="A Personal Experience"
-            subheading={
-              <span>
-                We listen to your vision, discuss design details, and confirm
-                everything before your order begins.
-              </span>
-            }
-          />
-          <div className="experience-grid">
-            <div className="experience-item">
-              <span className="experience-number">01</span>
-              <h3>Understanding Your Vision</h3>
-              <p>
-                You share your design idea or reference images, and we discuss
-                the fabric, colours, and detailing together.
-              </p>
-            </div>
-            <div className="experience-item">
-              <span className="experience-number">02</span>
-              <h3>Design Confirmation</h3>
-              <p>
-                Every detail is agreed upon before Appu begins work, so you know
-                exactly what to expect.
-              </p>
-            </div>
-            <div className="experience-item">
-              <span className="experience-number">03</span>
-              <h3>Personal Communication</h3>
-              <p>
-                Appu communicates with you directly throughout the process — no
-                intermediaries, no automated responses.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Availability Notice */}
-      <AvailabilityNotice />
-
-      {/* Final CTA */}
       <CTASection
-        heading="Have a Design in Mind?"
-        text="Let's talk about the piece you would love to create."
-        buttonLabel="Start an Enquiry"
+        heading={
+          <>
+            Have something <em>in mind?</em>
+          </>
+        }
+        text="A blouse, a border, a piece you've been imagining for years — let's make it real."
+        buttonLabel="Start an enquiry"
         buttonTo="/contact"
+        secondaryLabel="Browse the shop"
+        secondaryTo="/shop"
       />
     </>
   )

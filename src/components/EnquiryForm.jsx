@@ -1,10 +1,13 @@
 /**
- * Enquiry Form component.
- * Accessible, validated contact form with demo submission flow.
- * Submission logic is isolated for easy backend connection later.
+ * Enquiry form.
+ * Accessible, validated contact form with a demo submission flow.
+ * Replace the setTimeout block in `handleSubmit` with a real API/WhatsApp call.
  */
 
 import { useState } from 'react'
+import { Check, ArrowUpRight } from 'lucide-react'
+import Button from './Button'
+import AvailabilityNotice from './AvailabilityNotice'
 
 const initialValues = {
   name: '',
@@ -18,38 +21,40 @@ const initialValues = {
   additionalNotes: '',
 }
 
-export default function EnquiryForm({ onSubmit }) {
-  const [values, setValues] = useState(initialValues)
+export default function EnquiryForm({ onSubmit, defaultGarment = '' }) {
+  const [values, setValues] = useState(() => ({
+    ...initialValues,
+    garmentType: defaultGarment,
+  }))
   const [errors, setErrors] = useState({})
-  const [status, setStatus] = useState(null) // 'idle' | 'submitting' | 'success' | 'error'
+  const [status, setStatus] = useState(null) // idle | submitting | success
 
-  const handleChange = (e) => {
-    const { name, value } = e.target
+  const handleChange = (event) => {
+    const { name, value } = event.target
     setValues((prev) => ({ ...prev, [name]: value }))
-    // Clear field error on input
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: null }))
     }
   }
 
   const validate = () => {
-    const newErrors = {}
-    if (!values.name.trim()) newErrors.name = 'Please enter your name.'
-    if (!values.phone.trim()) newErrors.phone = 'Please enter your phone number.'
+    const next = {}
+    if (!values.name.trim()) next.name = 'Please enter your name.'
+    if (!values.phone.trim()) next.phone = 'Please enter your phone number.'
     else if (!/^[\d\s\-\+\(\)]{7,}$/.test(values.phone)) {
-      newErrors.phone = 'Please enter a valid phone number.'
+      next.phone = 'Please enter a valid phone number.'
     }
     if (!values.garmentType.trim()) {
-      newErrors.garmentType = 'Please tell us the type of work or garment.'
+      next.garmentType = 'Please tell us the type of work or garment.'
     }
     if (!values.designDescription.trim()) {
-      newErrors.designDescription = 'Please describe your design idea.'
+      next.designDescription = 'Please describe your design idea.'
     }
-    return newErrors
+    return next
   }
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
+  const handleSubmit = (event) => {
+    event.preventDefault()
     const validationErrors = validate()
     setErrors(validationErrors)
     if (Object.keys(validationErrors).length > 0) return
@@ -57,33 +62,38 @@ export default function EnquiryForm({ onSubmit }) {
     setStatus('submitting')
 
     // Demo submission flow — no backend connected yet.
-    // Replace the setTimeout block below with a real API call.
     setTimeout(() => {
       setStatus('success')
       if (onSubmit) onSubmit(values)
-    }, 1200)
+    }, 1100)
   }
 
   if (status === 'success') {
     return (
-      <div className="enquiry-form enquiry-form--success">
+      <div className="enquiry-form">
         <div className="enquiry-success">
-          <h3>Thank you, {values.name.split(' ')[0]}.</h3>
-          <p>
+          <span className="enquiry-success__icon" aria-hidden="true">
+            <Check size={26} strokeWidth={2.2} />
+          </span>
+          <h3 className="enquiry-success__title">
+            Thank you, {values.name.split(' ')[0]}.
+          </h3>
+          <p className="enquiry-success__text">
             Your enquiry has been received. We will review your design details
-            and get back to you about availability. Each piece is handcrafted
-            with care, so your order is confirmed only after we discuss your
-            requirements and confirm an available slot.
+            and get back to you about availability. Because each piece is made by
+            hand, your order is confirmed only after we discuss your
+            requirements and confirm a slot.
           </p>
           <button
-            className="btn btn--primary"
+            className="btn btn--secondary"
+            type="button"
             onClick={() => {
               setValues(initialValues)
               setErrors({})
               setStatus(null)
             }}
           >
-            Send Another Enquiry
+            Send another enquiry
           </button>
         </div>
       </div>
@@ -94,7 +104,9 @@ export default function EnquiryForm({ onSubmit }) {
     <form className="enquiry-form" onSubmit={handleSubmit} noValidate>
       <div className="form-grid">
         <div className="form-field">
-          <label htmlFor="name">Name <span className="field-required">*</span></label>
+          <label htmlFor="name">
+            Name <span className="field-required">*</span>
+          </label>
           <input
             id="name"
             name="name"
@@ -107,12 +119,16 @@ export default function EnquiryForm({ onSubmit }) {
             aria-describedby={errors.name ? 'name-error' : undefined}
           />
           {errors.name && (
-            <p id="name-error" className="field-error">{errors.name}</p>
+            <p id="name-error" className="field-error">
+              {errors.name}
+            </p>
           )}
         </div>
 
         <div className="form-field">
-          <label htmlFor="phone">Phone Number <span className="field-required">*</span></label>
+          <label htmlFor="phone">
+            Phone number <span className="field-required">*</span>
+          </label>
           <input
             id="phone"
             name="phone"
@@ -125,12 +141,14 @@ export default function EnquiryForm({ onSubmit }) {
             aria-describedby={errors.phone ? 'phone-error' : undefined}
           />
           {errors.phone && (
-            <p id="phone-error" className="field-error">{errors.phone}</p>
+            <p id="phone-error" className="field-error">
+              {errors.phone}
+            </p>
           )}
         </div>
 
         <div className="form-field">
-          <label htmlFor="email">Email Address (optional)</label>
+          <label htmlFor="email">Email address (optional)</label>
           <input
             id="email"
             name="email"
@@ -138,64 +156,71 @@ export default function EnquiryForm({ onSubmit }) {
             value={values.email}
             onChange={handleChange}
             placeholder="you@example.com"
-            aria-invalid={!!errors.email}
-            aria-describedby={errors.email ? 'email-error' : undefined}
           />
-          {errors.email && (
-            <p id="email-error" className="field-error">{errors.email}</p>
-          )}
         </div>
 
         <div className="form-field">
-          <label htmlFor="garmentType">Type of Work or Garment <span className="field-required">*</span></label>
+          <label htmlFor="garmentType">
+            Type of work or garment <span className="field-required">*</span>
+          </label>
           <input
             id="garmentType"
             name="garmentType"
             type="text"
             value={values.garmentType}
             onChange={handleChange}
-            placeholder="e.g. Blouse, Saree, Kurta, Lehenga"
+            placeholder="Blouse, saree, lehenga, dupatta…"
             required
             aria-invalid={!!errors.garmentType}
-            aria-describedby={errors.garmentType ? 'garmentType-error' : undefined}
+            aria-describedby={
+              errors.garmentType ? 'garmentType-error' : undefined
+            }
           />
           {errors.garmentType && (
-            <p id="garmentType-error" className="field-error">{errors.garmentType}</p>
+            <p id="garmentType-error" className="field-error">
+              {errors.garmentType}
+            </p>
           )}
         </div>
 
-        <div className="form-field">
-          <label htmlFor="designDescription">Design Description <span className="field-required">*</span></label>
+        <div className="form-field form-field--full">
+          <label htmlFor="designDescription">
+            Your design idea <span className="field-required">*</span>
+          </label>
           <textarea
             id="designDescription"
             name="designDescription"
             value={values.designDescription}
             onChange={handleChange}
-            placeholder="Describe the design, motifs, or embroidery you envision."
+            placeholder="Describe the design, motifs, colours or embroidery you envision."
             rows="4"
             required
             aria-invalid={!!errors.designDescription}
-            aria-describedby={errors.designDescription ? 'designDescription-error' : undefined}
+            aria-describedby={
+              errors.designDescription ? 'designDescription-error' : undefined
+            }
           />
           {errors.designDescription && (
-            <p id="designDescription-error" className="field-error">{errors.designDescription}</p>
+            <p id="designDescription-error" className="field-error">
+              {errors.designDescription}
+            </p>
           )}
         </div>
 
         <div className="form-field">
-          <label htmlFor="preferredColours">Preferred Colours</label>
+          <label htmlFor="preferredColours">Preferred colours</label>
           <input
             id="preferredColours"
             name="preferredColours"
             type="text"
             value={values.preferredColours}
             onChange={handleChange}
-            placeholder="e.g. Ivory, gold, sage green"
+            placeholder="e.g. ivory, gold, sage"
           />
         </div>
 
         <div className="form-field">
-          <label htmlFor="desiredDate">Desired Completion Date (optional)</label>
+          <label htmlFor="desiredDate">Desired completion date</label>
           <input
             id="desiredDate"
             name="desiredDate"
@@ -205,8 +230,8 @@ export default function EnquiryForm({ onSubmit }) {
           />
         </div>
 
-        <div className="form-field">
-          <label htmlFor="referenceImage">Reference Image URL (optional)</label>
+        <div className="form-field form-field--full">
+          <label htmlFor="referenceImage">Reference image link (optional)</label>
           <input
             id="referenceImage"
             name="referenceImage"
@@ -218,7 +243,7 @@ export default function EnquiryForm({ onSubmit }) {
         </div>
 
         <div className="form-field form-field--full">
-          <label htmlFor="additionalNotes">Additional Notes (optional)</label>
+          <label htmlFor="additionalNotes">Anything else? (optional)</label>
           <textarea
             id="additionalNotes"
             name="additionalNotes"
@@ -230,26 +255,21 @@ export default function EnquiryForm({ onSubmit }) {
         </div>
       </div>
 
-      <div className="availability-notice small">
-        <p className="availability-notice-text">
-          Each creation receives the time and attention it deserves. New orders
-          are accepted according to availability. Your order is confirmed only
-          after we discuss your requirements and an available slot.
-        </p>
-      </div>
+      <AvailabilityNotice small />
 
       <div className="form-actions">
         <Button
           type="submit"
           variant="primary"
           disabled={status === 'submitting'}
-          className="btn--block"
+          className="btn--block btn--large"
         >
-          {status === 'submitting' ? 'Sending…' : 'Submit Enquiry'}
+          {status === 'submitting' ? 'Sending…' : 'Send enquiry'}
+          {status !== 'submitting' && (
+            <ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" />
+          )}
         </Button>
       </div>
     </form>
   )
 }
-
-import Button from './Button'

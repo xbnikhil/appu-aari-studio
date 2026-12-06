@@ -1,28 +1,25 @@
 /**
- * Header / Navbar for Appu Aari Studio.
- * Premium, minimal navigation with logo link and CTA.
+ * Header / navbar.
+ * Sticky, blurred bar with pill navigation and a mobile menu trigger.
  */
 
-import { NavLink, useLocation } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { NavLink } from 'react-router-dom'
+import { Menu, ArrowUpRight } from 'lucide-react'
+import Logo from './Logo'
 
-export default function Header() {
-  const location = useLocation()
+const navLinks = [
+  { to: '/shop', label: 'Shop' },
+  { to: '/our-story', label: 'Our Story' },
+  { to: '/our-work', label: 'Our Work' },
+  { to: '/the-process', label: 'Process' },
+  { to: '/contact', label: 'Contact' },
+]
 
-  const navLinks = [
-    { to: '/', label: 'Home' },
-    { to: '/our-story', label: 'Our Story' },
-    { to: '/our-work', label: 'Our Work' },
-    { to: '/the-process', label: 'The Process' },
-    { to: '/contact', label: 'Contact' },
-  ]
-
+export default function Header({ onMenuOpen }) {
   return (
-    <header className="header" role="banner">
+    <header className="site-header" role="banner">
       <div className="header-inner container">
-        <a href="/" className="header-logo" aria-label="Appu Aari Studio — home">
-          Appu<span className="logo-accent">Aari</span> Studio
-        </a>
+        <Logo />
 
         <nav className="header-nav" aria-label="Main navigation">
           {navLinks.map((link) => (
@@ -30,28 +27,29 @@ export default function Header() {
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                'nav-link' + (isActive ? ' nav-link--active' : '')
+                `nav-link${isActive ? ' nav-link--active' : ''}`
               }
               end={link.to === '/'}
-              aria-current="page"
             >
               {link.label}
             </NavLink>
           ))}
         </nav>
 
-        <a href="/contact" className="btn btn--primary header-cta">
-          Enquire
-        </a>
-
-        <button
-          className="header-menu-toggle"
-          aria-label="Open menu"
-          aria-expanded="false"
-          type="button"
-        >
-          <Menu size={20} strokeWidth={2} />
-        </button>
+        <div className="header-actions">
+          <NavLink to="/contact" className="btn btn--primary btn--small header-cta">
+            Enquire
+            <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+          </NavLink>
+          <button
+            className="header-menu-toggle"
+            aria-label="Open menu"
+            type="button"
+            onClick={onMenuOpen}
+          >
+            <Menu size={20} strokeWidth={1.8} />
+          </button>
+        </div>
       </div>
     </header>
   )

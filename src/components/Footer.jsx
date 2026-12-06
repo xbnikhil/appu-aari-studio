@@ -1,61 +1,55 @@
 /**
- * Footer for Appu Aari Studio.
- * Site-wide links, brand note, and availability reminder.
+ * Site footer.
+ * Brand note, navigation, availability reminder and an oversized wordmark.
  */
 
 import { Link } from 'react-router-dom'
+import Logo from './Logo'
 
 export default function Footer() {
   return (
-    <footer className="footer" role="contentinfo">
-      <div className="footer-inner container">
-        <div className="footer-brand">
-          <a href="/" className="footer-logo">
-            Appu<span className="logo-accent">Aari</span> Studio
-          </a>
-          <p className="footer-note">
-            Handcrafted Aari embroidery, made one piece at a time in Pune,
-            Maharashtra.
-          </p>
+    <footer className="site-footer" role="contentinfo">
+      <div className="container">
+        <div className="footer-top">
+          <div className="footer-brand">
+            <Logo className="footer-logo" />
+            <p className="footer-note">
+              Hand-embroidered Aari work, made one piece at a time in Pune,
+              Maharashtra. Slow by design, kept for years.
+            </p>
+          </div>
+
+          <nav aria-label="Explore">
+            <h4 className="footer-heading">Explore</h4>
+            <div className="footer-links">
+              <Link to="/shop">Shop collections</Link>
+              <Link to="/our-story">Our story</Link>
+              <Link to="/our-work">Our work</Link>
+              <Link to="/the-process">The process</Link>
+            </div>
+          </nav>
+
+          <nav aria-label="Visit">
+            <h4 className="footer-heading">Visit</h4>
+            <div className="footer-links">
+              <Link to="/contact">Start an enquiry</Link>
+              <span>Pune, Maharashtra</span>
+              <span>Pickup &amp; drop in Pune</span>
+              <span>Made to order</span>
+            </div>
+          </nav>
         </div>
 
-        <nav className="footer-nav" aria-label="Footer navigation">
-          <div className="footer-nav-group">
-            <h4 className="footer-heading">Studio</h4>
-            <ul>
-              <li>
-                <Link to="/our-story">Our Story</Link>
-              </li>
-              <li>
-                <Link to="/our-work">Our Work</Link>
-              </li>
-              <li>
-                <Link to="/the-process">The Process</Link>
-              </li>
-            </ul>
-          </div>
-          <div className="footer-nav-group">
-            <h4 className="footer-heading">Get in Touch</h4>
-            <ul>
-              <li>
-                <Link to="/contact">Enquire About a Design</Link>
-              </li>
-            </ul>
-          </div>
-        </nav>
-
-        <div className="footer-availability">
-          <p className="footer-availability-text">
-            Each creation receives the time and attention it deserves. New
-            orders are accepted according to availability.
-          </p>
+        <div className="footer-giant" aria-hidden="true">
+          appu <em>aari</em>
         </div>
 
         <div className="footer-bottom">
-          <p className="footer-copyright">
+          <p>
             © {new Date().getFullYear()} Appu Aari Studio, Pune, Maharashtra,
             India.
           </p>
+          <p>Handmade, never mass-made.</p>
         </div>
       </div>
     </footer>

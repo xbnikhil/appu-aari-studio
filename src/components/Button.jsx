@@ -1,7 +1,7 @@
 /**
- * Reusable button component.
- * Two variants: primary (charcoal) and secondary (outline).
- * Sharp corners (0px border radius), flat minimal style.
+ * Reusable button.
+ * Variants: primary (ink), accent (tomato), secondary (outline),
+ * light (cream), ghost (outline on dark).
  */
 
 export default function Button({
@@ -16,7 +16,7 @@ export default function Button({
     <button
       type={type}
       disabled={disabled}
-      className={`btn btn--${variant} ${className}`.trim()}
+      className={`btn btn--${variant} ${className}`.replace(/\s+/g, ' ').trim()}
       {...props}
     >
       {children}

@@ -1,8 +1,10 @@
 /**
- * Our Work page — Appu Aari Studio.
- * Editorial image gallery of embroidery work.
+ * Our Work — Appu Aari Studio.
+ * Editorial, filterable gallery of embroidery work.
  */
 
+import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import CTASection from '../components/CTASection'
 import AvailabilityNotice from '../components/AvailabilityNotice'
@@ -12,38 +14,82 @@ import { images } from '../data/images'
 export default function OurWork() {
   return (
     <>
-      <section className="page-hero" aria-label="Page header">
-        <div className="page-hero-inner container">
-          <div className="page-hero-content">
-            <p className="page-hero-kicker">Our Work</p>
-            <h1 className="page-hero-title">Selected Creations</h1>
+      <section className="page-hero page-hero--paper" aria-label="Our work">
+        <div className="container">
+          <div className="page-hero__inner">
+            <div>
+              <p className="eyebrow">Our work</p>
+              <h1 className="page-hero__title">
+                Stitched, not <em>printed.</em>
+              </h1>
+              <p className="page-hero__sub">
+                Floral motifs, blouse necklines, borders and fine thread detail —
+                each piece worked by hand in the studio.
+              </p>
+            </div>
+            <div className="page-hero__media">
+              <img
+                src={images.gallery[1].src}
+                alt={images.gallery[1].alt}
+                loading="eager"
+              />
+              <span className="sticker sticker--tomato page-hero__sticker">
+                Aari, by hand
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section" id="gallery">
+      <section className="section">
         <div className="container">
-          <SectionHeading
-            kicker="Portfolio"
-            heading="Handcrafted Aari Embroidery"
-            subheading={
-              <span>
-                Temporary images shown for layout purposes. These will be
-                replaced with photographs of Appu's actual work.
-              </span>
-            }
-          />
-          <ImageGallery images={images.gallery} columns={3} />
+          <div className="process-teaser__head">
+            <SectionHeading
+              kicker="Portfolio"
+              heading={
+                <>
+                  Selected <em>creations</em>
+                </>
+              }
+              subheading="Filter by the kind of work you're drawn to, then tap any piece to see it closer."
+            />
+            <Link to="/contact" className="btn btn--secondary">
+              Enquire about a piece
+              <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="shop-intro__note" style={{ marginBottom: '2rem' }}>
+            A living portfolio: photographs of recent pieces are being added.
+            The artwork here shows the kind of motifs and finishes made in the
+            studio.
+          </div>
+
+          <div data-reveal>
+            <ImageGallery images={images.gallery} filterable />
+          </div>
         </div>
       </section>
 
-      <AvailabilityNotice />
+      <section className="section section--tight">
+        <div className="container">
+          <div data-reveal>
+            <AvailabilityNotice />
+          </div>
+        </div>
+      </section>
 
       <CTASection
-        heading="Interested in a Custom Piece?"
-        text="Share your design idea and we will discuss availability and next steps."
-        buttonLabel="Send an Enquiry"
+        heading={
+          <>
+            Want something <em>like this?</em>
+          </>
+        }
+        text="Share a reference or an idea and we'll talk through motifs, colours and availability."
+        buttonLabel="Start an enquiry"
         buttonTo="/contact"
+        secondaryLabel="Browse collections"
+        secondaryTo="/shop"
       />
     </>
   )

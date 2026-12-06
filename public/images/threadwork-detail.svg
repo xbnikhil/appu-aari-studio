@@ -1,8 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
-  <rect width="600" height="600" fill="#FAF7F0"/>
-  <path d="M150 250 Q250 150 350 250 Q450 350 350 450 Q250 550 150 450 Q50 350 150 250 Z" fill="#F0E8DA" stroke="#B89A62" stroke-width="2"/>
-  <path d="M190 290 Q250 330 310 290 Q370 330 430 290" fill="none" stroke="#7D8873" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="230" cy="350" r="10" fill="#B89A62" opacity="0.7"/>
-  <circle cx="390" cy="350" r="8" fill="#B89A62" opacity="0.7"/>
-  <text x="300" y="550" font-family="serif" font-size="18" fill="#292821" text-anchor="middle">Threadwork Detail</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" role="img">
+  <defs>
+  <filter id="grain">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.09"/></feComponentTransfer>
+  </filter>
+</defs>
+  <rect width="900" height="700" fill="#F0D27C"/>
+  
+    <path d="M90 650 L90 410 A360 360 0 0 1 810 410 L810 650 Z" fill="#E4BF57" stroke="none" stroke-width="0"/>
+    <g fill="none" stroke="#1B1713" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round">
+      <circle cx="450" cy="330" r="210"/>
+      <circle cx="450" cy="330" r="160"/>
+      <circle cx="450" cy="330" r="110"/>
+    </g>
+    <ellipse cx="450" cy="286.32" rx="23.4" ry="43.68000000000001" fill="#E4502A" stroke="#1B1713" stroke-width="4" transform="rotate(0 450 330)"/><ellipse cx="450" cy="286.32" rx="23.4" ry="43.68000000000001" fill="#E4502A" stroke="#1B1713" stroke-width="4" transform="rotate(45 450 330)"/><ellipse cx="450" cy="286.32" rx="23.4" ry="43.68000000000001" fill="#E4502A" stroke="#1B1713" stroke-width="4" transform="rotate(90 450 330)"/><ellipse cx="450" cy="286.32" rx="23.4" ry="43.68000000000001" fill="#E4502A" stroke="#1B1713" stroke-width="4" transform="rotate(135 450 330)"/><ellipse cx="450" cy="286.32" rx="23.4" ry="43.68000000000001" fill="#E4502A" stroke="#1B1713" stroke-width="4" transform="rotate(180 450 330)"/><ellipse cx="450" cy="286.32" rx="23.4" ry="43.68000000000001" fill="#E4502A" stroke="#1B1713" stroke-width="4" transform="rotate(225 450 330)"/><ellipse cx="450" cy="286.32" rx="23.4" ry="43.68000000000001" fill="#E4502A" stroke="#1B1713" stroke-width="4" transform="rotate(270 450 330)"/><ellipse cx="450" cy="286.32" rx="23.4" ry="43.68000000000001" fill="#E4502A" stroke="#1B1713" stroke-width="4" transform="rotate(315 450 330)"/><circle cx="450" cy="330" r="18.72" fill="#1B1713"/><circle cx="450" cy="330" r="7.800000000000001" fill="#E4502A"/>
+    <path d="M130 560 Q300 620 450 560 T770 560" fill="none" stroke="#1B1713" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+    <circle cx="160" cy="120" r="6" fill="#1B1713"/><circle cx="242" cy="120" r="6" fill="#1B1713"/><circle cx="324" cy="120" r="6" fill="#1B1713"/><circle cx="406" cy="120" r="6" fill="#1B1713"/><circle cx="488" cy="120" r="6" fill="#1B1713"/><circle cx="570" cy="120" r="6" fill="#1B1713"/><circle cx="652" cy="120" r="6" fill="#1B1713"/><circle cx="734" cy="120" r="6" fill="#1B1713"/>
+    <path d="M0 0 C 45.5 -41.6, 93.6 -33.800000000000004, 130 0 C 93.6 33.800000000000004, 45.5 41.6, 0 0 Z" fill="#FBF7F0" stroke="none" stroke-width="0" transform="translate(160 470) rotate(-40)"/>
+    <path d="M0 0 C 45.5 -41.6, 93.6 -33.800000000000004, 130 0 C 93.6 33.800000000000004, 45.5 41.6, 0 0 Z" fill="#FBF7F0" stroke="none" stroke-width="0" transform="translate(740 470) rotate(220)"/>
+  
+  <rect width="900" height="700" filter="url(#grain)" opacity="0.55"/>
 </svg>

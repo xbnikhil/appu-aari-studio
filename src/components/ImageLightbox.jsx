@@ -1,79 +1,93 @@
 /**
- * Image Lightbox component.
- * Full-screen image viewer with accessible close button and keyboard navigation.
+ * Accessible image lightbox.
+ * Controlled component: the parent owns the current index.
  */
 
-import { useEffect } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 
-export default function ImageLightbox({ image, allImages, onClose }) {
-  const currentIndex = allImages.findIndex((img) => img.id === image.id)
+export default function ImageLightbox({ images, index, onClose, onIndexChange }) {
+  const current = images[index]
+  const closeRef = useRef(null)
+  const isFirst = index === 0
+  const isLast = index === images.length - 1
+
+  const go = useCallback(
+    (direction) => {
+      const next = index + direction
+      if (next >= 0 && next < images.length) onIndexChange(next)
+    },
+    [index, images.length, onIndexChange],
+  )
 
   useEffect(() => {
-    const handleKey = (e) => {
-      if (e.key === 'Escape') onClose()
-      if (e.key === 'ArrowRight' && currentIndex < allImages.length - 1) {
-        setCurrentImage(allImages[currentIndex + 1])
-      }
-      if (e.key === 'ArrowLeft' && currentIndex > 0) {
-        setCurrentImage(allImages[currentIndex - 1])
-      }
+    const handleKey = (event) => {
+      if (event.key === 'Escape') onClose()
+      if (event.key === 'ArrowRight') go(1)
+      if (event.key === 'ArrowLeft') go(-1)
     }
-    window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
-  }, [currentIndex, image, allImages, onClose])
 
-  const [currentImage, setCurrentImage] = useState(image)
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKey)
+    closeRef.current?.focus()
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKey)
+    }
+  }, [go, onClose])
+
+  if (!current) return null
 
   return (
     <div
-      className="lightbox-overlay"
+      className="lightbox"
       role="dialog"
       aria-modal="true"
-      aria-label="Image view"
+      aria-label="Image viewer"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
     >
       <button
-        className="lightbox-close"
+        className="lightbox__close"
         onClick={onClose}
-        aria-label="Close image view"
+        aria-label="Close image viewer"
+        type="button"
+        ref={closeRef}
       >
-        <X size={20} strokeWidth={2} />
+        <X size={20} strokeWidth={1.8} />
       </button>
 
-      <div className="lightbox-content">
-        <button
-          className="lightbox-nav lightbox-nav--prev"
-          onClick={() =>
-            currentIndex > 0 && setCurrentImage(allImages[currentIndex - 1])
-          }
-          disabled={currentIndex === 0}
-          aria-label="Previous image"
-        >
-          <ChevronLeft size={24} strokeWidth={2} />
-        </button>
+      <button
+        className="lightbox__nav lightbox__nav--prev"
+        onClick={() => go(-1)}
+        disabled={isFirst}
+        aria-label="Previous image"
+        type="button"
+      >
+        <ChevronLeft size={22} strokeWidth={1.8} />
+      </button>
 
-        <img
-          src={currentImage.src}
-          alt={currentImage.alt}
-          className="lightbox-image"
-        />
-
-        <button
-          className="lightbox-nav lightbox-nav--next"
-          onClick={() =>
-            currentIndex < allImages.length - 1 &&
-            setCurrentImage(allImages[currentIndex + 1])
-          }
-          disabled={currentIndex === allImages.length - 1}
-          aria-label="Next image"
-        >
-          <ChevronRight size={24} strokeWidth={2} />
-        </button>
-
-        {currentImage.caption && (
-          <p className="lightbox-caption">{currentImage.caption}</p>
+      <figure className="lightbox__figure">
+        <img src={current.src} alt={current.alt} className="lightbox__img" />
+        {current.caption && (
+          <figcaption className="lightbox__caption">
+            {current.caption}
+          </figcaption>
         )}
-      </div>
+      </figure>
+
+      <button
+        className="lightbox__nav lightbox__nav--next"
+        onClick={() => go(1)}
+        disabled={isLast}
+        aria-label="Next image"
+        type="button"
+      >
+        <ChevronRight size={22} strokeWidth={1.8} />
+      </button>
     </div>
   )
 }

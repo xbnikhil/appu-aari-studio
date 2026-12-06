@@ -1,24 +1,35 @@
 /**
- * Not Found page — Appu Aari Studio.
- * Custom 404 page with a link back home.
+ * Not Found — Appu Aari Studio.
+ * Playful 404 with a route back to the studio.
  */
 
 import { Link } from 'react-router-dom'
+import { ArrowUpRight, ArrowLeft } from 'lucide-react'
 
 export default function NotFound() {
   return (
     <section className="not-found" aria-label="Page not found">
-      <div className="not-found-inner container">
-        <div className="not-found-content">
-          <p className="not-found-kicker">Page Not Found</p>
-          <h1 className="not-found-title">We can&rsquo;t find that page.</h1>
-          <p className="not-found-text">
-            The page you are looking for does not exist. Let&rsquo;s take you
-            back to the beginning.
+      <div className="container">
+        <div className="not-found__inner">
+          <p className="eyebrow">Page not found</p>
+          <p className="not-found__code">404</p>
+          <h1 className="not-found__title">
+            This stitch came loose.
+          </h1>
+          <p className="not-found__text">
+            The page you&rsquo;re looking for doesn&rsquo;t exist. Let&rsquo;s take
+            you back to something beautiful.
           </p>
-          <Link to="/" className="btn btn--primary">
-            Return Home
-          </Link>
+          <div className="not-found__actions">
+            <Link to="/" className="btn btn--primary btn--large">
+              <ArrowLeft size={17} strokeWidth={2} aria-hidden="true" />
+              Back home
+            </Link>
+            <Link to="/shop" className="btn btn--secondary btn--large">
+              Browse the shop
+              <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>
