@@ -92,78 +92,84 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="hero" aria-label="Introduction">
-        <div className="container">
-          <div className="hero__grid">
-            <div className="hero__copy">
-              <p className="eyebrow">Hand-embroidered in Pune, India</p>
-              <h1 className="hero__title">
-                Made by hand.
-                <br />
-                <em>Made to be kept.</em>
-              </h1>
-              <p className="hero__sub">
-                Aari embroidery, worked stitch by stitch by Appu — blouses,
-                kurtas, co-ords and one-of-one pieces made around your story.
-              </p>
-              <div className="hero__actions">
-                <Link to="/shop" className="btn btn--primary btn--large">
-                  Explore the shop
-                  <ArrowUpRight
-                    className="btn__arrow"
-                    size={18}
-                    strokeWidth={2}
-                  />
-                </Link>
-                <Link to="/our-story" className="btn btn--secondary btn--large">
-                  Meet the maker
-                </Link>
+      {/* Hero — sized to the first viewport so the marquee sits on the fold */}
+      <div className="hero-screen">
+        <section className="hero" aria-label="Introduction">
+          <div className="container">
+            <div className="hero__grid">
+              <div className="hero__copy">
+                <p className="eyebrow">Hand-embroidered in Pune, India</p>
+                <h1 className="hero__title">
+                  Made by hand.
+                  <br />
+                  <em>Made to be kept.</em>
+                </h1>
+                <p className="hero__sub">
+                  Aari embroidery, worked stitch by stitch by Appu — blouses,
+                  kurtas, co-ords and one-of-one pieces made around your story.
+                </p>
+                <div className="hero__actions">
+                  <Link to="/shop" className="btn btn--primary btn--large">
+                    Explore the shop
+                    <ArrowUpRight
+                      className="btn__arrow"
+                      size={18}
+                      strokeWidth={2}
+                    />
+                  </Link>
+                  <Link to="/our-story" className="btn btn--secondary btn--large">
+                    Meet the maker
+                  </Link>
+                </div>
+
+                <div className="hero__meta">
+                  <div className="hero__meta-item">
+                    <span className="hero__meta-label">Made in</span>
+                    <span className="hero__meta-value">Pune, India</span>
+                  </div>
+                  <div className="hero__meta-item">
+                    <span className="hero__meta-label">How</span>
+                    <span className="hero__meta-value">Made to order</span>
+                  </div>
+                  <div className="hero__meta-item">
+                    <span className="hero__meta-label">Every piece</span>
+                    <span className="hero__meta-value">One of one</span>
+                  </div>
+                </div>
               </div>
 
-              <div className="hero__meta">
-                <div className="hero__meta-item">
-                  <span className="hero__meta-label">Made in</span>
-                  <span className="hero__meta-value">Pune, India</span>
-                </div>
-                <div className="hero__meta-item">
-                  <span className="hero__meta-label">How</span>
-                  <span className="hero__meta-value">Made to order</span>
-                </div>
-                <div className="hero__meta-item">
-                  <span className="hero__meta-label">Every piece</span>
-                  <span className="hero__meta-value">One of one</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="hero__art">
-              <Asterisk
-                className="hero__asterisk"
-                size={84}
-                strokeWidth={1}
-                aria-hidden="true"
-              />
-              <span className="sticker sticker--rotate hero__sticker">
-                <Flower2 size={13} strokeWidth={2} aria-hidden="true" />
-                One of one
-              </span>
-              <div className="hero__art-main">
-                <img src={images.hero.src} alt={images.hero.alt} loading="eager" />
-              </div>
-              <div className="hero__art-sub">
-                <img
-                  src={images.jewellery.src}
-                  alt={images.jewellery.alt}
-                  loading="lazy"
+              <div className="hero__art">
+                <Asterisk
+                  className="hero__asterisk"
+                  size={84}
+                  strokeWidth={1}
+                  aria-hidden="true"
                 />
+                <span className="sticker sticker--rotate hero__sticker">
+                  <Flower2 size={13} strokeWidth={2} aria-hidden="true" />
+                  One of one
+                </span>
+                <div className="hero__art-main">
+                  <img
+                    src={images.hero.src}
+                    alt={images.hero.alt}
+                    loading="eager"
+                  />
+                </div>
+                <div className="hero__art-sub">
+                  <img
+                    src={images.jewellery.src}
+                    alt={images.jewellery.alt}
+                    loading="lazy"
+                  />
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <Marquee items={marqueeItems} variant="marquee--tomato" />
+        <Marquee items={marqueeItems} variant="marquee--tomato" />
+      </div>
 
       {/* Statement */}
       <section className="statement">
