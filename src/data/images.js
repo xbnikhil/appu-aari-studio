@@ -1,10 +1,9 @@
 /**
- * Central image configuration for Appu Aari Studio.
+ * Feature imagery for Appu Aari Studio.
  *
- * To replace a placeholder with a real photograph:
- * 1. Add your image file to `public/images/` (e.g. `public/images/hero-embroidery.jpg`).
- * 2. Update the path below to `/images/your-file.jpg`.
- * 3. Update `alt` text as needed.
+ * Product photography lives in `src/data/catalog.js`, which is the place to
+ * edit when swapping in the studio's own photos. This file only holds the
+ * larger editorial images used in page heroes and feature blocks.
  *
  * `asset()` prefixes files with Vite's base path so images keep working when
  * the site is hosted from a sub-folder (e.g. GitHub Pages).
@@ -22,75 +21,33 @@ export function asset(path) {
 
 export const images = {
   hero: {
-    src: asset('/images/hero-embroidery.svg'),
-    alt: 'Hand-embroidered floral Aari motif in vermilion and gold',
+    src: asset('/images/products/sleeveless-kurta.jpg'),
+    alt: 'Lilac sleeveless kurta with a hand-embroidered hydrangea',
   },
-  handmadeDetail: {
-    src: asset('/images/handmade-detail.svg'),
-    alt: 'Close-up of hand-stitched Aari embroidery on lilac fabric',
+  heroDetail: {
+    src: asset('/images/products/aari-blouse.jpg'),
+    alt: 'Close-up of a pearl and zari Aari blouse neckline',
   },
   studioDetail: {
-    src: asset('/images/studio-detail.svg'),
-    alt: 'A row of hand-stitched floral motifs on cream fabric',
+    src: asset('/images/products/fabric-painting.jpg'),
+    alt: 'Hand painting a white floral border on green fabric',
   },
   threadwork: {
-    src: asset('/images/threadwork-detail.svg'),
-    alt: 'Fine circular threadwork on golden fabric',
+    src: asset('/images/products/half-sleeve-kurta.jpg'),
+    alt: 'Beaded dragonfly embroidery on a purple kurta',
   },
-  appuPortrait: {
-    src: asset('/images/appu-portrait.svg'),
-    alt: 'Illustrated portrait of Appu wearing a floral dupatta',
+  dupatta: {
+    src: asset('/images/products/dupatta.jpg'),
+    alt: 'Cream dupatta with embroidered autumn leaves',
   },
-  gallery: [
-    {
-      id: 'gallery-01',
-      src: asset('/images/gallery-01.svg'),
-      alt: 'Hand-embroidered floral Aari motif in vermilion',
-      caption: 'Floral Aari motif',
-      tag: 'Florals',
-      tone: 'paper',
-    },
-    {
-      id: 'gallery-02',
-      src: asset('/images/gallery-02.svg'),
-      alt: 'Embroidered border in cream thread on vermilion',
-      caption: 'Border embroidery',
-      tag: 'Borders',
-      tone: 'tomato',
-    },
-    {
-      id: 'gallery-03',
-      src: asset('/images/gallery-03.svg'),
-      alt: 'Blouse neckline with Aari threadwork on lilac',
-      caption: 'Blouse embroidery',
-      tag: 'Blouses',
-      tone: 'lilac',
-    },
-    {
-      id: 'gallery-04',
-      src: asset('/images/gallery-04.svg'),
-      alt: 'Gold pipe and threadwork border on deep ink',
-      caption: 'Gold pipe border',
-      tag: 'Borders',
-      tone: 'ink',
-    },
-    {
-      id: 'gallery-05',
-      src: asset('/images/gallery-05.svg'),
-      alt: 'Scattered floral thread motifs on sage fabric',
-      caption: 'Thread detail',
-      tag: 'Threadwork',
-      tone: 'sage',
-    },
-    {
-      id: 'gallery-06',
-      src: asset('/images/gallery-06.svg'),
-      alt: 'Aari embroidery neckline with hanging bead detail',
-      caption: 'Neckline embroidery',
-      tag: 'Blouses',
-      tone: 'paper',
-    },
-  ],
+  jewellery: {
+    src: asset('/images/products/jewellery-set.jpg'),
+    alt: 'Navy and pearl pendant necklace with matching earrings',
+  },
+  tote: {
+    src: asset('/images/products/tote-bag.jpg'),
+    alt: 'Canvas tote bag with a hand-painted ghungroo motif',
+  },
 }
 
 export default images

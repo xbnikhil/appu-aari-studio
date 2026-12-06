@@ -5,6 +5,11 @@
 
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
+import { categoriesWithCounts } from '../data/catalog'
+
+const footerCollections = ['kurtas', 'blouses', 'dupattas', 'jewellery', 'kids']
+  .map((id) => categoriesWithCounts.find((category) => category.id === id))
+  .filter(Boolean)
 
 export default function Footer() {
   return (
@@ -20,7 +25,7 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Explore">
-            <h4 className="footer-heading">Explore</h4>
+            <p className="footer-heading">Explore</p>
             <div className="footer-links">
               <Link to="/shop">Shop collections</Link>
               <Link to="/our-story">Our story</Link>
@@ -29,8 +34,22 @@ export default function Footer() {
             </div>
           </nav>
 
+          <nav aria-label="Collections">
+            <p className="footer-heading">Collections</p>
+            <div className="footer-links">
+              {footerCollections.map((category) => (
+                <Link
+                  key={category.id}
+                  to={`/shop?category=${category.id}`}
+                >
+                  {category.name}
+                </Link>
+              ))}
+            </div>
+          </nav>
+
           <nav aria-label="Visit">
-            <h4 className="footer-heading">Visit</h4>
+            <p className="footer-heading">Visit</p>
             <div className="footer-links">
               <Link to="/contact">Start an enquiry</Link>
               <span>Pune, Maharashtra</span>

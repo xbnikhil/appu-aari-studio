@@ -52,7 +52,9 @@ export default function ImageGallery({ images, filterable = false }) {
             className="work-item"
             role="button"
             tabIndex={0}
-            aria-label={`View ${image.caption || image.alt}`}
+            aria-label={`${
+              image.caption || image.alt
+            }${image.tag ? `, ${image.tag}` : ''} — view larger`}
             onClick={() => openAt(index)}
             onKeyDown={(event) => {
               if (event.key === 'Enter' || event.key === ' ') {

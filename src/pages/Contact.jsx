@@ -3,9 +3,11 @@
  * Refined enquiry form with pre-filled category and studio info.
  */
 
+import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Truck, Calendar, MapPin } from 'lucide-react'
 import EnquiryForm from '../components/EnquiryForm'
+import { categoriesWithCounts } from '../data/catalog'
 
 const infoCards = [
   {
@@ -28,6 +30,12 @@ const infoCards = [
 export default function Contact() {
   const [searchParams] = useSearchParams()
   const defaultGarment = searchParams.get('category') || ''
+  const defaultPiece = searchParams.get('piece') || ''
+  const [selectedGarment, setSelectedGarment] = useState(defaultGarment)
+
+  useEffect(() => {
+    setSelectedGarment(defaultGarment)
+  }, [defaultGarment])
 
   return (
     <>
@@ -53,7 +61,50 @@ export default function Contact() {
         <div className="container">
           <div className="contact-grid">
             <div className="contact-card" data-reveal>
-              <EnquiryForm key={defaultGarment} defaultGarment={defaultGarment} />
+              <div className="contact-quickpick">
+                <p className="eyebrow">What are you thinking of?</p>
+                <div
+                  className="contact-quickpick__list"
+                  role="group"
+                  aria-label="Choose a category"
+                >
+                  {categoriesWithCounts.map((category) => (
+                    <button
+                      key={category.id}
+                      type="button"
+                      className={`quickpick-chip${
+                        selectedGarment === category.enquire
+                          ? ' quickpick-chip--active'
+                          : ''
+                      }`}
+                      aria-pressed={selectedGarment === category.enquire}
+                      onClick={() => setSelectedGarment(category.enquire)}
+                    >
+                      {category.name}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    className={`quickpick-chip${
+                      !selectedGarment ? ' quickpick-chip--active' : ''
+                    }`}
+                    aria-pressed={!selectedGarment}
+                    onClick={() => setSelectedGarment('')}
+                  >
+                    Something else
+                  </button>
+                </div>
+              </div>
+
+              <EnquiryForm
+                key={`${selectedGarment}-${defaultPiece}`}
+                defaultGarment={selectedGarment}
+                defaultDesign={
+                  defaultPiece
+                    ? `I'd love to know more about the ${defaultPiece}.`
+                    : ''
+                }
+              />
             </div>
 
             <aside className="contact-aside">

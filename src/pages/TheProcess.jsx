@@ -9,6 +9,29 @@ import AvailabilityNotice from '../components/AvailabilityNotice'
 import ComplimentaryPickupBanner from '../components/ComplimentaryPickupBanner'
 import { images } from '../data/images'
 
+const processStrip = [
+  {
+    src: images.studioDetail.src,
+    alt: images.studioDetail.alt,
+    caption: 'Drawing & painting',
+  },
+  {
+    src: images.heroDetail.src,
+    alt: images.heroDetail.alt,
+    caption: 'The Aari neckline',
+  },
+  {
+    src: images.threadwork.src,
+    alt: images.threadwork.alt,
+    caption: 'Bead by bead',
+  },
+  {
+    src: images.dupatta.src,
+    alt: images.dupatta.alt,
+    caption: 'The final finish',
+  },
+]
+
 const processSteps = [
   {
     number: '01',
@@ -66,8 +89,8 @@ export default function TheProcess() {
             </div>
             <div className="page-hero__media">
               <img
-                src={images.gallery[2].src}
-                alt={images.gallery[2].alt}
+                src={images.studioDetail.src}
+                alt={images.studioDetail.alt}
                 loading="eager"
               />
               <span className="sticker sticker--paper page-hero__sticker">
@@ -99,6 +122,15 @@ export default function TheProcess() {
                   <p className="timeline__text">{step.description}</p>
                 </div>
               </article>
+            ))}
+          </div>
+
+          <div className="process-strip" data-reveal>
+            {processStrip.map((item) => (
+              <figure className="process-strip__item" key={item.caption}>
+                <img src={item.src} alt={item.alt} loading="lazy" />
+                <figcaption>{item.caption}</figcaption>
+              </figure>
             ))}
           </div>
         </div>

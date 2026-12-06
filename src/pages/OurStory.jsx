@@ -10,6 +10,7 @@ import CTASection from '../components/CTASection'
 import AvailabilityNotice from '../components/AvailabilityNotice'
 import ComplimentaryPickupBanner from '../components/ComplimentaryPickupBanner'
 import { images } from '../data/images'
+import { categoriesWithCounts } from '../data/catalog'
 
 const facts = [
   { label: 'Based in', value: 'Pune, India' },
@@ -31,18 +32,20 @@ export default function OurStory() {
               </h1>
               <p className="page-hero__sub">
                 Appu Aari Studio is a small, personal studio in Pune — built on
-                patience, precision and a genuine love for the craft.
+                patience, precision and a genuine love for the craft. From Aari
+                blouses and kurtas to dupattas, jewellery and little keepsakes,
+                every piece starts with a conversation.
               </p>
             </div>
             <div className="page-hero__media">
               <img
-                src={images.appuPortrait.src}
-                alt={images.appuPortrait.alt}
+                src={images.studioDetail.src}
+                alt={images.studioDetail.alt}
                 loading="eager"
               />
               <span className="sticker sticker--paper page-hero__sticker">
                 <Flower2 size={13} strokeWidth={2} aria-hidden="true" />
-                Appu, founder
+                In the studio
               </span>
             </div>
           </div>
@@ -77,6 +80,22 @@ export default function OurStory() {
                 the intention of creating something the customer will cherish.
               </p>
 
+              <div className="story-categories">
+                <span className="eyebrow">What we make</span>
+                <div className="story-categories__list">
+                  {categoriesWithCounts.map((category) => (
+                    <Link
+                      key={category.id}
+                      to={`/shop?category=${category.id}`}
+                      className="story-category"
+                    >
+                      {category.name}
+                      <span>{category.count}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
               <div className="story-quote">
                 Fewer pieces, made properly.
                 <cite>Studio ethos</cite>
@@ -86,8 +105,8 @@ export default function OurStory() {
             <aside className="story-aside" data-reveal style={{ '--reveal-delay': '100ms' }}>
               <div className="story-aside__media">
                 <img
-                  src={images.handmadeDetail.src}
-                  alt={images.handmadeDetail.alt}
+                  src={images.dupatta.src}
+                  alt={images.dupatta.alt}
                   loading="lazy"
                 />
               </div>

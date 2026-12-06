@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Original, full-size product photos (compressed copies live in public/images)
+/img/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

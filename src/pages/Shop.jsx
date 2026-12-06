@@ -1,16 +1,30 @@
 /**
  * Shop — Appu Aari Studio.
- * Collection overview with a made-to-order ordering flow.
+ * A made-to-order catalogue: browse categories, filter pieces, view a product
+ * and jump into the enquiry form with the details pre-filled.
  */
 
-import { Link } from 'react-router-dom'
-import { ArrowUpRight, ArrowRight, Sparkles } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import {
+  ArrowUpRight,
+  ArrowRight,
+  Sparkles,
+  Flower2,
+  Search,
+} from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import CTASection from '../components/CTASection'
 import ComplimentaryPickupBanner from '../components/ComplimentaryPickupBanner'
 import Marquee from '../components/Marquee'
+import ProductCard from '../components/ProductCard'
+import ProductModal from '../components/ProductModal'
 import { images, asset } from '../data/images'
-import { collections } from '../data/collections'
+import {
+  categoriesWithCounts,
+  products,
+  categoryFilters,
+} from '../data/catalog'
 
 const steps = [
   {
@@ -31,14 +45,56 @@ const steps = [
 ]
 
 const shopMarquee = [
-  'Made to order',
-  'Hand-embroidered',
-  'One-of-one',
-  'Pune pickup & drop',
-  'Small batch',
+  'Kurtas & kurtis',
+  'Aari blouses',
+  'Co-ord sets',
+  'Crop tops',
+  'Dupattas',
+  'Jewellery',
+  'Kids wear',
+  'Tote bags',
+  'Pipe cleaner flowers',
+  'Fabric painting',
 ]
 
+const kurtaProducts = products.filter(
+  (product) => product.category === 'kurtas',
+)
+
 export default function Shop() {
+  const [searchParams] = useSearchParams()
+  const requestedCategory = searchParams.get('category')
+  const isValidCategory = categoriesWithCounts.some(
+    (category) => category.id === requestedCategory,
+  )
+
+  const [activeCategory, setActiveCategory] = useState(
+    isValidCategory ? requestedCategory : 'all',
+  )
+  const [activeProduct, setActiveProduct] = useState(null)
+  const piecesRef = useRef(null)
+
+  useEffect(() => {
+    if (!isValidCategory) return undefined
+    setActiveCategory(requestedCategory)
+    const timer = window.setTimeout(() => {
+      piecesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 180)
+    return () => window.clearTimeout(timer)
+  }, [requestedCategory, isValidCategory])
+
+  const visibleProducts =
+    activeCategory === 'all'
+      ? products
+      : products.filter((product) => product.category === activeCategory)
+
+  const selectCategory = (id) => {
+    setActiveCategory(id)
+    window.requestAnimationFrame(() => {
+      piecesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
+
   return (
     <>
       <section className="page-hero page-hero--butter" aria-label="The shop">
@@ -55,11 +111,7 @@ export default function Shop() {
               </p>
             </div>
             <div className="page-hero__media">
-              <img
-                src={images.gallery[4].src}
-                alt={images.gallery[4].alt}
-                loading="eager"
-              />
+              <img src={images.hero.src} alt={images.hero.alt} loading="eager" />
               <span className="sticker sticker--tomato page-hero__sticker">
                 <Sparkles size={13} strokeWidth={2} aria-hidden="true" />
                 Made for you
@@ -69,19 +121,24 @@ export default function Shop() {
         </div>
       </section>
 
-      <Marquee items={shopMarquee} variant="marquee--tomato" speed="marquee--fast" />
+      <Marquee
+        items={shopMarquee}
+        variant="marquee--tomato"
+        speed="marquee--fast"
+      />
 
-      <section className="section">
+      {/* Categories */}
+      <section className="section" id="categories">
         <div className="container">
-          <div className="shop-intro" style={{ marginBottom: 'clamp(2rem, 4vw, 3.5rem)' }}>
+          <div className="shop-intro" style={{ marginBottom: 'clamp(2rem, 4vw, 3rem)' }}>
             <SectionHeading
-              kicker="Collections"
+              kicker="Shop by category"
               heading={
                 <>
                   Find your <em>starting point</em>
                 </>
               }
-              subheading="Every category is a conversation, not a checkout. Tap through and the enquiry form will arrive pre-filled."
+              subheading="Ten little worlds to choose from. Tap a category to see the pieces, then open any piece for the details."
             />
             <div className="shop-intro__note" data-reveal>
               <strong>How pricing works:</strong> because each piece is made to
@@ -90,41 +147,121 @@ export default function Shop() {
             </div>
           </div>
 
-          <div className="collection-grid">
-            {collections.map((collection, index) => (
-              <Link
-                key={collection.id}
-                to={`/contact?category=${encodeURIComponent(collection.enquire)}`}
-                className="collection-card"
+          <div className="category-grid">
+            {categoriesWithCounts.map((category, index) => (
+              <button
+                key={category.id}
+                type="button"
+                className="category-tile"
+                onClick={() => selectCategory(category.id)}
                 data-reveal
-                style={{ '--reveal-delay': `${index * 70}ms` }}
+                style={{ '--reveal-delay': `${index * 45}ms` }}
               >
-                <div className="collection-card__media">
-                  <img
-                    src={asset(collection.image)}
-                    alt={collection.alt}
-                    className="collection-card__img"
-                    loading="lazy"
-                  />
-                  <span className="chip collection-card__tag">
-                    {collection.tag}
+                <img src={asset(category.image)} alt={category.alt} loading="lazy" />
+                <span className="category-tile__arrow" aria-hidden="true">
+                  <ArrowUpRight size={16} strokeWidth={2} />
+                </span>
+                <span className="category-tile__body">
+                  <span className="category-tile__name">{category.name}</span>
+                  <span className="category-tile__meta">
+                    {category.count} {category.count === 1 ? 'piece' : 'pieces'} · {category.group}
                   </span>
-                </div>
-                <div className="collection-card__body">
-                  <div className="collection-card__row">
-                    <h2 className="collection-card__name">{collection.name}</h2>
-                    <span className="collection-card__arrow" aria-hidden="true">
-                      <ArrowUpRight size={18} strokeWidth={2} />
-                    </span>
-                  </div>
-                  <p className="collection-card__desc">{collection.description}</p>
-                </div>
-              </Link>
+                </span>
+              </button>
             ))}
           </div>
         </div>
       </section>
 
+      {/* Kurta edit */}
+      <section className="section section--paper-deep">
+        <div className="container">
+          <div className="process-teaser__head">
+            <SectionHeading
+              kicker="The kurta edit"
+              heading={
+                <>
+                  Long, short or <em>sleeveless</em>
+                </>
+              }
+              subheading="Three easy silhouettes, each with its own hand-worked detail. Start with a shape and we’ll take it from there."
+            />
+            <button
+              type="button"
+              className="btn btn--secondary"
+              onClick={() => selectCategory('kurtas')}
+            >
+              See all kurtas
+              <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="product-grid product-grid--three">
+            {kurtaProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onOpen={setActiveProduct}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* All pieces */}
+      <section className="section" id="pieces" ref={piecesRef}>
+        <div className="container">
+          <div className="process-teaser__head">
+            <SectionHeading
+              kicker="The full edit"
+              heading={
+                <>
+                  Every piece, <em>one place</em>
+                </>
+              }
+              subheading="Filter by category, open a piece to see it closer, then start an enquiry when something feels right."
+            />
+            <span className="shop-count">
+              <Search size={15} strokeWidth={2} aria-hidden="true" />
+              {visibleProducts.length} of {products.length} pieces
+            </span>
+          </div>
+
+          <div className="filter-bar" role="group" aria-label="Filter pieces by category">
+            {categoryFilters.map((filter) => (
+              <button
+                key={filter.id}
+                type="button"
+                className={`filter-chip${
+                  activeCategory === filter.id ? ' filter-chip--active' : ''
+                }`}
+                aria-pressed={activeCategory === filter.id}
+                onClick={() => setActiveCategory(filter.id)}
+              >
+                {filter.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="product-grid">
+            {visibleProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onOpen={setActiveProduct}
+              />
+            ))}
+          </div>
+
+          <p className="shop-disclaimer">
+            <Flower2 size={15} strokeWidth={2} aria-hidden="true" />
+            Photos are references for the kind of work made in the studio. Each
+            finished piece is designed with you.
+          </p>
+        </div>
+      </section>
+
+      {/* How ordering works */}
       <section className="section section--paper-deep">
         <div className="container">
           <SectionHeading
@@ -174,6 +311,11 @@ export default function Shop() {
         buttonTo="/contact"
         secondaryLabel="See the work"
         secondaryTo="/our-work"
+      />
+
+      <ProductModal
+        product={activeProduct}
+        onClose={() => setActiveProduct(null)}
       />
     </>
   )

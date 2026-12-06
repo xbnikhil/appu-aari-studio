@@ -10,6 +10,7 @@ import CTASection from '../components/CTASection'
 import AvailabilityNotice from '../components/AvailabilityNotice'
 import ImageGallery from '../components/ImageGallery'
 import { images } from '../data/images'
+import { galleryItems } from '../data/catalog'
 
 export default function OurWork() {
   return (
@@ -29,8 +30,8 @@ export default function OurWork() {
             </div>
             <div className="page-hero__media">
               <img
-                src={images.gallery[1].src}
-                alt={images.gallery[1].alt}
+                src={images.threadwork.src}
+                alt={images.threadwork.alt}
                 loading="eager"
               />
               <span className="sticker sticker--tomato page-hero__sticker">
@@ -60,13 +61,13 @@ export default function OurWork() {
           </div>
 
           <div className="shop-intro__note" style={{ marginBottom: '2rem' }}>
-            A living portfolio: photographs of recent pieces are being added.
-            The artwork here shows the kind of motifs and finishes made in the
-            studio.
+            A living portfolio: photography of recent commissions is being
+            added. These references show the kind of silhouettes, motifs and
+            finishes made in the studio.
           </div>
 
           <div data-reveal>
-            <ImageGallery images={images.gallery} filterable />
+            <ImageGallery images={galleryItems} filterable />
           </div>
         </div>
       </section>

@@ -220,15 +220,15 @@ img {
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--tomato);
+  color: var(--ink-2);
 }
 
 .eyebrow::before {
   content: '';
   width: 1.75rem;
   height: 1px;
-  background: currentColor;
-  opacity: 0.6;
+  background: var(--tomato);
+  opacity: 0.75;
 }
 
 .eyebrow--plain::before {
@@ -237,6 +237,10 @@ img {
 
 .eyebrow--light {
   color: var(--butter);
+}
+
+.eyebrow--light::before {
+  background: currentColor;
 }
 
 .display {
@@ -290,7 +294,7 @@ img {
 }
 
 .marquee--tomato {
-  background: var(--tomato);
+  background: var(--tomato-deep);
   color: var(--paper-soft);
 }
 

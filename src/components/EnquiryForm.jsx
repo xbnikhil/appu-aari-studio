@@ -21,10 +21,15 @@ const initialValues = {
   additionalNotes: '',
 }
 
-export default function EnquiryForm({ onSubmit, defaultGarment = '' }) {
+export default function EnquiryForm({
+  onSubmit,
+  defaultGarment = '',
+  defaultDesign = '',
+}) {
   const [values, setValues] = useState(() => ({
     ...initialValues,
     garmentType: defaultGarment,
+    designDescription: defaultDesign,
   }))
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState(null) // idle | submitting | success
@@ -88,7 +93,11 @@ export default function EnquiryForm({ onSubmit, defaultGarment = '' }) {
             className="btn btn--secondary"
             type="button"
             onClick={() => {
-              setValues(initialValues)
+              setValues({
+                ...initialValues,
+                garmentType: defaultGarment,
+                designDescription: defaultDesign,
+              })
               setErrors({})
               setStatus(null)
             }}
@@ -169,7 +178,7 @@ export default function EnquiryForm({ onSubmit, defaultGarment = '' }) {
             type="text"
             value={values.garmentType}
             onChange={handleChange}
-            placeholder="Blouse, saree, lehenga, dupatta…"
+            placeholder="Blouse, kurta, co-ord set, dupatta…"
             required
             aria-invalid={!!errors.garmentType}
             aria-describedby={

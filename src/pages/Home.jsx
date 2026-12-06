@@ -1,8 +1,10 @@
 /**
  * Home — Appu Aari Studio.
- * Editorial landing page: hero, category shop, craft story, work, process.
+ * Editorial landing page: hero, category shop, kurta edit, craft story,
+ * selected work and process.
  */
 
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, ArrowRight, Asterisk, Flower2 } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
@@ -10,16 +12,24 @@ import CTASection from '../components/CTASection'
 import ComplimentaryPickupBanner from '../components/ComplimentaryPickupBanner'
 import ImageGallery from '../components/ImageGallery'
 import Marquee from '../components/Marquee'
+import ProductCard from '../components/ProductCard'
+import ProductModal from '../components/ProductModal'
 import { images, asset } from '../data/images'
-import { collections } from '../data/collections'
+import {
+  categoriesWithCounts,
+  products,
+  galleryItems,
+} from '../data/catalog'
 
 const marqueeItems = [
-  'Hand-embroidered',
+  'Kurtas & kurtis',
+  'Aari blouses',
+  'Co-ord sets',
+  'Dupattas',
+  'Jewellery',
   'Made in Pune',
-  'One-of-one pieces',
   'Made to order',
-  'Slow fashion',
-  'Pickup & drop in Pune',
+  'One-of-one pieces',
 ]
 
 const values = [
@@ -58,7 +68,28 @@ const processSteps = [
   },
 ]
 
+const homeCategoryIds = [
+  'blouses',
+  'co-ords',
+  'crop-tops',
+  'dupattas',
+  'jewellery',
+  'kids',
+  'totes',
+  'painting',
+]
+
+const homeCategories = homeCategoryIds
+  .map((id) => categoriesWithCounts.find((category) => category.id === id))
+  .filter(Boolean)
+
+const kurtaProducts = products.filter(
+  (product) => product.category === 'kurtas',
+)
+
 export default function Home() {
+  const [activeProduct, setActiveProduct] = useState(null)
+
   return (
     <>
       {/* Hero */}
@@ -73,8 +104,8 @@ export default function Home() {
                 <em>Made to be kept.</em>
               </h1>
               <p className="hero__sub">
-                Aari embroidery, worked stitch by stitch by Appu — one-of-one
-                blouses, sarees and pieces made around your story.
+                Aari embroidery, worked stitch by stitch by Appu — blouses,
+                kurtas, co-ords and one-of-one pieces made around your story.
               </p>
               <div className="hero__actions">
                 <Link to="/shop" className="btn btn--primary btn--large">
@@ -122,8 +153,8 @@ export default function Home() {
               </div>
               <div className="hero__art-sub">
                 <img
-                  src={images.handmadeDetail.src}
-                  alt={images.handmadeDetail.alt}
+                  src={images.jewellery.src}
+                  alt={images.jewellery.alt}
                   loading="lazy"
                 />
               </div>
@@ -154,7 +185,7 @@ export default function Home() {
           {values.map((value) => (
             <div className="value" key={value.num} data-reveal>
               <span className="value__num">{value.num}</span>
-              <h3 className="value__title">{value.title}</h3>
+              <h2 className="value__title">{value.title}</h2>
               <p className="value__text">{value.text}</p>
             </div>
           ))}
@@ -182,33 +213,38 @@ export default function Home() {
           </div>
 
           <div className="collection-grid">
-            {collections.map((collection, index) => (
+            {homeCategories.map((category, index) => (
               <Link
-                key={collection.id}
-                to={`/contact?category=${encodeURIComponent(collection.enquire)}`}
+                key={category.id}
+                to={`/shop?category=${category.id}`}
                 className="collection-card"
                 data-reveal
-                style={{ '--reveal-delay': `${index * 70}ms` }}
+                style={{ '--reveal-delay': `${index * 60}ms` }}
               >
                 <div className="collection-card__media">
                   <img
-                    src={asset(collection.image)}
-                    alt={collection.alt}
+                    src={asset(category.image)}
+                    alt={category.alt}
                     className="collection-card__img"
                     loading="lazy"
                   />
                   <span className="chip collection-card__tag">
-                    {collection.tag}
+                    {category.tag}
                   </span>
                 </div>
                 <div className="collection-card__body">
                   <div className="collection-card__row">
-                    <h3 className="collection-card__name">{collection.name}</h3>
-                    <span className="collection-card__arrow" aria-hidden="true">
+                    <h3 className="collection-card__name">{category.name}</h3>
+                    <span
+                      className="collection-card__arrow"
+                      aria-hidden="true"
+                    >
                       <ArrowUpRight size={18} strokeWidth={2} />
                     </span>
                   </div>
-                  <p className="collection-card__desc">{collection.description}</p>
+                  <p className="collection-card__desc">
+                    {category.description}
+                  </p>
                 </div>
               </Link>
             ))}
@@ -227,8 +263,39 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why handmade */}
+      {/* Kurta edit */}
       <section className="section section--paper-deep">
+        <div className="container">
+          <div className="process-teaser__head">
+            <SectionHeading
+              kicker="The kurta edit"
+              heading={
+                <>
+                  Long, short or <em>sleeveless</em>
+                </>
+              }
+              subheading="Three easy silhouettes to start from, each with its own hand-worked detail."
+            />
+            <Link to="/shop?category=kurtas" className="btn btn--secondary">
+              See all kurtas
+              <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="product-grid product-grid--three">
+            {kurtaProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onOpen={setActiveProduct}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why handmade */}
+      <section className="section">
         <div className="container">
           <div className="split">
             <div className="split__media" data-reveal>
@@ -281,7 +348,7 @@ export default function Home() {
       </section>
 
       {/* Selected work */}
-      <section className="section" id="work">
+      <section className="section section--paper-deep" id="work">
         <div className="container">
           <div className="process-teaser__head">
             <SectionHeading
@@ -291,7 +358,7 @@ export default function Home() {
                   A closer <em>look</em>
                 </>
               }
-              subheading="Floral motifs, blouse necklines, borders and fine thread details — a glimpse of what leaves the studio."
+              subheading="Kurtas, blouse necklines, dupattas and fine thread detail — a glimpse of what leaves the studio."
             />
             <Link to="/our-work" className="btn btn--secondary">
               View all work
@@ -299,7 +366,7 @@ export default function Home() {
             </Link>
           </div>
           <div data-reveal>
-            <ImageGallery images={images.gallery.slice(0, 4)} />
+            <ImageGallery images={galleryItems.slice(0, 4)} />
           </div>
         </div>
       </section>
@@ -349,11 +416,16 @@ export default function Home() {
             Have something <em>in mind?</em>
           </>
         }
-        text="A blouse, a border, a piece you've been imagining for years — let's make it real."
+        text="A blouse, a kurta, a border, a piece you've been imagining for years — let's make it real."
         buttonLabel="Start an enquiry"
         buttonTo="/contact"
         secondaryLabel="Browse the shop"
         secondaryTo="/shop"
+      />
+
+      <ProductModal
+        product={activeProduct}
+        onClose={() => setActiveProduct(null)}
       />
     </>
   )
